@@ -23,3 +23,9 @@ test('local minutes file is size-limited before reading', () => {
   assert.match(page, /text\.length\s*>\s*200_000/);
   assert.ok(page.indexOf('file.size > 200_000') < page.indexOf('file.text()'));
 });
+
+test('late file reads cannot overwrite newer user edits', () => {
+  assert.match(page, /useRef\(0\)/);
+  assert.match(page, /sequence !== importSequence\.current/);
+  assert.match(page, /\+\+importSequence\.current; setMinutes\(event\.target\.value\)/);
+});
