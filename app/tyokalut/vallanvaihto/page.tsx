@@ -1,9 +1,10 @@
 'use client';
 
-import { type ChangeEvent, type FormEvent, useState } from 'react';
+import { type ChangeEvent, type FormEvent, useRef, useState } from 'react';
 
 export default function VallanvaihtoPage() {
   const [minutes, setMinutes] = useState('');
+  const importSequence = useRef(0);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -11,6 +12,7 @@ export default function VallanvaihtoPage() {
     const file = event.target.files?.[0];
     setError('');
     setMessage('');
+    const sequence = ++importSequence.current;
     if (!file) return;
 
     if (!/\.(txt|md)$/i.test(file.name)) {
@@ -27,12 +29,14 @@ export default function VallanvaihtoPage() {
       return;
     }
     void file.text().then((text) => {
+      if (sequence !== importSequence.current) return;
       if (text.length > 200_000) {
         setError('Tiedoston teksti on liian pitkä (enintään 200 000 merkkiä).');
         return;
       }
       setMinutes(text);
     }).catch(() => {
+      if (sequence !== importSequence.current) return;
       setError('Tiedostoa ei voitu lukea. Voit myös liittää pöytäkirjan tekstin alla olevaan kenttään.');
     });
   }
@@ -72,7 +76,7 @@ export default function VallanvaihtoPage() {
         </div>
         <div>
           <label htmlFor="minutes" className="mb-2 block font-semibold">Pöytäkirjan teksti</label>
-          <textarea id="minutes" value={minutes} onChange={(event) => setMinutes(event.target.value)} rows={10} maxLength={200_000} required placeholder="Liitä tähän pöytäkirjan teksti. Älä lisää tarpeettomia henkilötietoja." className="w-full rounded-xl border border-slate-300 p-3" />
+          <textarea id="minutes" value={minutes} onChange={(event) => { ++importSequence.current; setMinutes(event.target.value); setMessage(''); }} rows={10} maxLength={200_000} required placeholder="Liitä tähän pöytäkirjan teksti. Älä lisää tarpeettomia henkilötietoja." className="w-full rounded-xl border border-slate-300 p-3" />
           <p className="mt-1 text-right text-xs text-slate-500">{minutes.length} / 200 000 merkkiä</p>
         </div>
         <button type="submit" disabled={!minutes.trim()} className="rounded-xl bg-indigo-900 px-5 py-3 font-semibold text-white disabled:opacity-50">
