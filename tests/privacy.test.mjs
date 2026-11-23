@@ -29,3 +29,7 @@ test('late file reads cannot overwrite newer user edits', () => {
   assert.match(page, /sequence !== importSequence\.current/);
   assert.match(page, /\+\+importSequence\.current; setMinutes\(event\.target\.value\)/);
 });
+
+test('editing the draft clears stale import errors and success messages', () => {
+  assert.match(page, /setMinutes\(event\.target\.value\); setMessage\(''\); setError\(''\)/);
+});
