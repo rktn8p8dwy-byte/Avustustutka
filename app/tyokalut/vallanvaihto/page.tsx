@@ -76,7 +76,7 @@ export default function VallanvaihtoPage() {
         </div>
         <div>
           <label htmlFor="minutes" className="mb-2 block font-semibold">Pöytäkirjan teksti</label>
-          <textarea id="minutes" value={minutes} onChange={(event) => { ++importSequence.current; setMinutes(event.target.value); setMessage(''); }} rows={10} maxLength={200_000} required placeholder="Liitä tähän pöytäkirjan teksti. Älä lisää tarpeettomia henkilötietoja." className="w-full rounded-xl border border-slate-300 p-3" />
+          <textarea id="minutes" value={minutes} onChange={(event) => { ++importSequence.current; setMinutes(event.target.value); setMessage(''); setError(''); }} rows={10} maxLength={200_000} required placeholder="Liitä tähän pöytäkirjan teksti. Älä lisää tarpeettomia henkilötietoja." className="w-full rounded-xl border border-slate-300 p-3" />
           <p className="mt-1 text-right text-xs text-slate-500">{minutes.length} / 200 000 merkkiä</p>
         </div>
         <button type="submit" disabled={!minutes.trim()} className="rounded-xl bg-indigo-900 px-5 py-3 font-semibold text-white disabled:opacity-50">
